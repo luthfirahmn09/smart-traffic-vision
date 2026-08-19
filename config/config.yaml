@@ -1,0 +1,63 @@
+# Konfigurasi utama sistem Smart Traffic Monitoring
+camera:
+  id: cam01
+  zones_file: config/zones/cam01.json
+  fps_override: null          # isi jika metadata FPS video tidak akurat
+
+model:
+  weights: yolov8n.pt         # ganti ke yolov8s/m untuk akurasi lebih tinggi
+  confidence: 0.35
+  tracker: bytetrack.yaml     # built-in ultralytics (ByteTrack)
+  # COCO class id -> nama (kelas yang dipakai)
+  classes:
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+    1: bicycle
+
+speed:
+  limit_kmh: 60
+  window_seconds: 0.8         # jendela waktu untuk menghitung kecepatan
+  min_track_points: 5
+
+congestion:
+  # status berdasarkan jumlah kendaraan di ROI + kecepatan rata-rata
+  padat_min_vehicles: 8
+  macet_min_vehicles: 15
+  macet_max_speed_kmh: 10
+  padat_max_speed_kmh: 25
+
+accident:
+  sudden_stop_from_kmh: 40    # kendaraan sebelumnya melaju >= ini ...
+  sudden_stop_to_kmh: 3       # ... lalu turun ke <= ini
+  sudden_stop_window_s: 2.0   # dalam rentang waktu ini
+  collision_iou: 0.35         # overlap bbox antar kendaraan yang bergerak
+
+rules:
+  red_light:
+    enabled: true
+    light_mode: hsv           # "hsv" (deteksi warna di ROI lampu) atau "manual"
+    manual_state: red         # dipakai jika light_mode = manual (untuk testing)
+  wrong_way:
+    enabled: true
+    min_speed_kmh: 5
+    dot_threshold: -0.5       # cos sudut; < ini berarti melawan arah lane
+  restricted_zone:
+    enabled: true
+    max_stop_seconds: 10      # berhenti > ini di zona larangan = pelanggaran
+    stop_speed_kmh: 3
+  busway:
+    enabled: true
+    allowed_classes: [bus]
+
+alerting:
+  events_dir: data/events
+  snapshots_dir: data/snapshots
+  cooldown_seconds: 10        # anti-duplikat alert per (rule, track_id)
+  webhook_url: null           # isi URL untuk push alert (opsional)
+
+output:
+  save_video: true
+  output_dir: output
+  show_window: false          # true untuk preview cv2.imshow saat development

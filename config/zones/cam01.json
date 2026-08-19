@@ -1,0 +1,49 @@
+{
+  "_comment": "Semua koordinat dalam pixel frame. Sesuaikan dengan kamera Anda memakai src/calibration/calibrate_tool.py",
+
+  "homography": {
+    "_comment": "4+ pasangan titik: pixel di frame -> meter di dunia nyata (bidang jalan)",
+    "image_points": [[420, 680], [860, 680], [700, 320], [560, 320]],
+    "world_points": [[0.0, 0.0], [7.0, 0.0], [7.0, 40.0], [0.0, 40.0]]
+  },
+
+  "congestion_roi": [[380, 700], [900, 700], [740, 300], [520, 300]],
+
+  "stop_line": {
+    "p1": [400, 560],
+    "p2": [880, 560],
+    "approach_side": "below",
+    "_comment": "approach_side: sisi asal kendaraan sebelum melewati garis (below = y lebih besar)"
+  },
+
+  "traffic_light_roi": [950, 80, 1010, 220],
+
+  "lanes": [
+    {
+      "name": "lajur-utara",
+      "polygon": [[380, 700], [640, 700], [630, 300], [520, 300]],
+      "direction": [0.0, -1.0],
+      "_comment": "direction: vektor arah arus normal dalam koordinat pixel (x kanan, y bawah)"
+    },
+    {
+      "name": "lajur-selatan",
+      "polygon": [[640, 700], [900, 700], [740, 300], [630, 300]],
+      "direction": [0.0, 1.0]
+    }
+  ],
+
+  "restricted_zones": [
+    {
+      "name": "bahu-jalan",
+      "polygon": [[900, 700], [1100, 700], [1000, 400], [880, 400]],
+      "type": "no_stopping"
+    }
+  ],
+
+  "busway_zones": [
+    {
+      "name": "jalur-busway",
+      "polygon": [[200, 700], [380, 700], [480, 300], [400, 300]]
+    }
+  ]
+}

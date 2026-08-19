@@ -1,0 +1,62 @@
+{
+  "_comment": "Seattle traffic cam (kompilasi) - kalibrasi KASAR, hanya utk demo heuristik kecelakaan",
+  "homography": {
+    "image_points": [
+      [
+        120,
+        300
+      ],
+      [
+        520,
+        300
+      ],
+      [
+        430,
+        150
+      ],
+      [
+        230,
+        150
+      ]
+    ],
+    "world_points": [
+      [
+        0,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        15,
+        40
+      ],
+      [
+        0,
+        40
+      ]
+    ]
+  },
+  "congestion_roi": [
+    [
+      0,
+      360
+    ],
+    [
+      640,
+      360
+    ],
+    [
+      640,
+      80
+    ],
+    [
+      0,
+      80
+    ]
+  ],
+  "lanes": [],
+  "restricted_zones": [],
+  "busway_zones": []
+}

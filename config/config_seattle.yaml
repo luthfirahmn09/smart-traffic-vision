@@ -1,0 +1,57 @@
+# Config generik untuk kamera tol AS (NY DOT) — SIANG hari, belum dikalibrasi.
+# Dipakai bersama oleh beberapa kamera NY via registry config/cameras.yaml.
+# Karena belum ada homografi/zona: deteksi + tracking + hitung kendaraan jalan,
+# tapi estimasi kecepatan & aturan pelanggaran dinonaktifkan (butuh kalibrasi).
+camera:
+  id: seattle                 # ditimpa oleh id kamera dari registry
+  zones_file: config/zones/seattle.json       # tidak ada kalibrasi -> pipeline pakai fallback full-frame
+  fps_override: null
+
+model:
+  weights: yolov8s.pt    # COCO baseline: siang hari sudah bagus tanpa fine-tune
+  confidence: 0.25
+  imgsz: 640            # source kecil (512x288): upscale bantu deteksi mobil kecil
+  device: mps
+  tracker: bytetrack.yaml
+  classes:
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+
+enhance:
+  enabled: false         # siang hari tidak perlu penajaman malam
+
+speed:
+  limit_kmh: 100
+  window_seconds: 1.0
+  min_track_points: 4
+
+congestion:
+  padat_min_vehicles: 10
+  macet_min_vehicles: 20
+  macet_max_speed_kmh: 10
+  padat_max_speed_kmh: 25
+
+accident:
+  sudden_stop_from_kmh: 40
+  sudden_stop_to_kmh: 3
+  sudden_stop_window_s: 2.0
+  collision_iou: 0.35
+
+rules:
+  red_light: {enabled: false, light_mode: manual, manual_state: red}
+  wrong_way: {enabled: false, min_speed_kmh: 8, dot_threshold: -0.5}
+  restricted_zone: {enabled: false, max_stop_seconds: 10, stop_speed_kmh: 3}
+  busway: {enabled: false, allowed_classes: [bus]}
+
+alerting:
+  events_dir: data/events
+  snapshots_dir: data/snapshots
+  cooldown_seconds: 15
+  webhook_url: null
+
+output:
+  save_video: true
+  output_dir: output
+  show_window: false

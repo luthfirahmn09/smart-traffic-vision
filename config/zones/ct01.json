@@ -1,0 +1,134 @@
+{
+  "_comment": "CCTV Bina Marga CT-01 (arteri Cikampek/Jakarta, 1920x1080). Koordinat & skala meter masih ESTIMASI dari satu frame malam \u2014 wajib dikalibrasi ulang dengan calibrate_tool + ukuran marka nyata sebelum angka kecepatan dipercaya.",
+  "homography": {
+    "_comment": "Jalur kiri (arah Cikampek), asumsi lebar jalur 7 m (2 lajur) dan panjang segmen ~60 m",
+    "image_points": [
+      [
+        500,
+        1000
+      ],
+      [
+        770,
+        1000
+      ],
+      [
+        800,
+        450
+      ],
+      [
+        700,
+        450
+      ]
+    ],
+    "world_points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        7.0,
+        0.0
+      ],
+      [
+        7.0,
+        60.0
+      ],
+      [
+        0.0,
+        60.0
+      ]
+    ]
+  },
+  "congestion_roi": [
+    [
+      460,
+      1060
+    ],
+    [
+      1160,
+      1060
+    ],
+    [
+      910,
+      420
+    ],
+    [
+      650,
+      420
+    ]
+  ],
+  "lanes": [
+    {
+      "name": "arah-cikampek",
+      "polygon": [
+        [
+          460,
+          1060
+        ],
+        [
+          800,
+          1060
+        ],
+        [
+          810,
+          420
+        ],
+        [
+          650,
+          420
+        ]
+      ],
+      "direction": [
+        0.0,
+        -1.0
+      ],
+      "_comment": "jalur kiri: kendaraan menjauh dari kamera (ke atas frame)"
+    },
+    {
+      "name": "arah-jakarta",
+      "polygon": [
+        [
+          800,
+          1060
+        ],
+        [
+          1160,
+          1060
+        ],
+        [
+          910,
+          420
+        ],
+        [
+          810,
+          420
+        ]
+      ],
+      "direction": [
+        0.05,
+        1.0
+      ]
+    }
+  ],
+  "restricted_zones": [],
+  "busway_zones": [],
+  "detection_roi": [
+    [
+      293,
+      492
+    ],
+    [
+      1842,
+      492
+    ],
+    [
+      1842,
+      1065
+    ],
+    [
+      293,
+      1065
+    ]
+  ],
+  "_detection_roi_comment": "Area deteksi (kotak merah user): hanya kendaraan di dalam ini yang dihitung/digambar. Memotong deteksi jauh yang kecil & sering kedip."
+}

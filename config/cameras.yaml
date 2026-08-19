@@ -1,0 +1,28 @@
+# Registry multi-kamera untuk live view dengan dropdown.
+# Jalankan:  python -m src.live_multi --serve 8090
+# Lalu buka http://localhost:8090 dan pilih kamera dari dropdown.
+cameras:
+  - id: ct01
+    name: "🇮🇩 Cikampek CT-01 (fine-tuned, malam)"
+    source: "https://its.binamarga.pu.go.id:8989/play/hls/CT-01/index.m3u8"
+    config: config/config_ct01_ft.yaml
+
+  - id: ny_r11_147
+    name: "🇺🇸 NYC Highway (ramai, siang)"
+    source: "https://s56.nysdot.skyvdn.com:443/rtplive/R11_147/playlist.m3u8"
+    config: config/config_ny.yaml
+
+  - id: ny_ta060
+    name: "🇺🇸 NY Thruway I-87 tol (truk+mobil, siang)"
+    source: "https://s58.nysdot.skyvdn.com:443/rtplive/TA_060/playlist.m3u8"
+    config: config/config_ny.yaml
+
+  - id: ny_ta100
+    name: "🇺🇸 NY Thruway tol (lebar, siang)"
+    source: "https://s58.nysdot.skyvdn.com:443/rtplive/TA_100/playlist.m3u8"
+    config: config/config_ny.yaml
+
+  - id: ny_ta046
+    name: "🇺🇸 I-87 @ Exit 17 I-84 tol (siang)"
+    source: "https://s58.nysdot.skyvdn.com:443/rtplive/TA_046/playlist.m3u8"
+    config: config/config_ny.yaml

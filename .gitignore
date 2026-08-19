@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.pt
+*.onnx
+*.engine
+data/
+dataset/
+models/
+runs/
+output/
+.DS_Store

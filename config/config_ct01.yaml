@@ -1,0 +1,71 @@
+# Konfigurasi CCTV Bina Marga CT-01 (live HLS)
+# Jalankan:
+#   python -m src.main --config config/config_ct01.yaml --live --stride 3 \
+#       --source "https://its.binamarga.pu.go.id:8989/play/hls/CT-01/index.m3u8"
+camera:
+  id: ct01
+  zones_file: config/zones/ct01.json
+  fps_override: null
+
+model:
+  weights: yolov8s.pt
+  confidence: 0.2          # malam hari: deteksi lebih sulit, jangan terlalu ketat
+  imgsz: 1280              # frame 1080p: inferensi resolusi rendah membuat motor jauh hilang
+  device: mps              # GPU Apple Silicon; ganti "0" untuk CUDA, null untuk CPU
+  tracker: bytetrack.yaml
+  classes:
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+    1: bicycle
+
+enhance:
+  enabled: true            # CLAHE + gamma: angkat area gelap sebelum inferensi (malam)
+  gamma: 0.6
+  clahe_clip: 3.0
+
+speed:
+  limit_kmh: 60
+  window_seconds: 1.0
+  min_track_points: 4
+
+congestion:
+  padat_min_vehicles: 8
+  macet_min_vehicles: 15
+  macet_max_speed_kmh: 10
+  padat_max_speed_kmh: 25
+
+accident:
+  sudden_stop_from_kmh: 40
+  sudden_stop_to_kmh: 3
+  sudden_stop_window_s: 2.0
+  collision_iou: 0.35
+
+rules:
+  red_light:
+    enabled: false          # kamera mid-block, tidak ada lampu lalu lintas di frame
+    light_mode: manual
+    manual_state: red
+  wrong_way:
+    enabled: true
+    min_speed_kmh: 8
+    dot_threshold: -0.5
+  restricted_zone:
+    enabled: false
+    max_stop_seconds: 10
+    stop_speed_kmh: 3
+  busway:
+    enabled: false
+    allowed_classes: [bus]
+
+alerting:
+  events_dir: data/events
+  snapshots_dir: data/snapshots
+  cooldown_seconds: 15
+  webhook_url: null
+
+output:
+  save_video: true
+  output_dir: output
+  show_window: false
